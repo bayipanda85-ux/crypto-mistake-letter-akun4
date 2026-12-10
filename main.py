@@ -47,8 +47,11 @@ def validate(text):
 
 
 def write_entry(text, out_dir="/output"):
-    """Write the validated letter to entry.txt, readable by the grader."""
-    os.umask(0o022)
+    """Write the validated letter to entry.txt, readable by the grader.
+
+    No umask change here: the file is chmodded 0644 explicitly below,
+    so the process-wide umask is left alone.
+    """
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
